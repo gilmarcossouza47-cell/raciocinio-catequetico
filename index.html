@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raciocínio Catequético — Forme a Palavra</title>
+<style>
+:root{--navy:#101b36;--blue:#1b3158;--gold:#f3c969;--cream:#fff8e8;--muted:#c7d3e8;--green:#55d69a;--red:#ff9b9b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,#294875 0,#17294b 35%,#0b1429 78%);display:flex;align-items:center;justify-content:center;padding:22px}
+.app{width:min(980px,100%);background:rgba(13,25,49,.96);border:1px solid rgba(243,201,105,.35);border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #0008}
+header{padding:24px 28px;background:linear-gradient(115deg,#1d3763,#142544);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff20}
+.brand{display:flex;align-items:center;gap:14px}.cross{font-size:38px;color:var(--gold);line-height:1}
+h1{font-size:clamp(20px,4vw,32px);letter-spacing:.04em;margin:0}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{border:1px solid #f3c96988;color:var(--gold);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+main{padding:clamp(20px,4vw,38px)}
+.hero{text-align:center;margin:5px auto 26px;max-width:680px}
+.hero-art{width:100%;max-width:500px;margin:0 auto 18px;min-height:118px;border-radius:22px;background:linear-gradient(135deg,#294978,#182c50);display:flex;align-items:center;justify-content:center;gap:20px;border:1px solid #ffffff18}
+.hero-art .book{font-size:66px;filter:drop-shadow(0 5px 8px #0005)}.hero-art .spark{font-size:36px;color:var(--gold)}
+h2{font-size:clamp(25px,5vw,40px);margin:0 0 8px}.gold{color:var(--gold)}.lead{color:var(--muted);margin:0;line-height:1.5}
+.panel{background:#1a2d50;border:1px solid #ffffff1c;border-radius:20px;padding:22px;margin:18px auto;max-width:680px}
+label{display:block;font-weight:700;margin:0 0 9px;color:#edf3ff}
+select,input{width:100%;border:1px solid #7287a9;background:#0f1d37;color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
+select:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f3c96925}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:15px}
+button{border:0;border-radius:13px;padding:13px 19px;font:inherit;font-weight:800;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.07)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,#f6d77f,#e9b84e);color:#17223b}.secondary{background:#2c4369;color:white;border:1px solid #7890b8}.quiet{background:transparent;color:var(--muted);border:1px solid #617697}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.note{text-align:center;color:#aebdd5;font-size:12px;margin-top:13px}
+.team-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 auto 16px}.team-card{background:#20385f;border:1px solid #ffffff25;border-radius:15px;padding:12px;text-align:center}.team-card.active{border:2px solid var(--gold);box-shadow:0 0 0 3px #f3c96920}.team-name{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.05em}.team-points{font-size:30px;color:var(--gold);font-weight:900}.team-turn{font-size:12px;color:var(--gold);min-height:18px}.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.rule{background:#20385f;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}.rule strong{display:block;color:var(--gold);margin-bottom:4px}.team-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#20385f;border:1px solid #ffffff18;border-radius:12px;padding:9px 13px;color:var(--muted);font-size:13px}.stat strong{color:var(--gold);margin-left:5px}
+.progress{height:7px;background:#344766;border-radius:99px;overflow:hidden;margin:14px 0 24px}.bar{height:100%;background:linear-gradient(90deg,#e9b84e,#ffe49a);width:0;transition:width .25s}
+.timer-wrap{max-width:260px;margin:0 auto 18px;text-align:center}.timer-label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.1em}.timer{font-size:34px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.25}.timer-track{height:7px;background:#344766;border-radius:99px;overflow:hidden;margin-top:7px}.timer-bar{height:100%;width:100%;background:var(--green);transition:width 1s linear,background .2s}.timer.urgent{color:var(--red)}.timer-bar.urgent{background:var(--red)}
+.question{text-align:center}.category{display:inline-block;background:#344b70;color:#f8d98d;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:12px}
+.scramble{font-size:clamp(27px,7vw,54px);font-weight:900;letter-spacing:.15em;color:var(--gold);word-break:break-word;text-shadow:0 4px 20px #0005;margin:8px 0 6px}
+.instruction{color:var(--muted);margin:0 0 22px}
+.answer-wrap{max-width:620px;margin:0 auto}.answer{font-size:19px;text-align:center;text-transform:uppercase;letter-spacing:.12em}
+.feedback{min-height:34px;text-align:center;font-weight:800;margin-top:13px}.feedback.ok{color:var(--green)}.feedback.bad{color:var(--red)}
+.hint{color:#f7d98c;background:#263e65;border-radius:12px;padding:12px;margin:12px auto 0;max-width:620px;text-align:center;font-size:14px}
+.game-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}
+.result{text-align:center;padding:24px 10px}.result .medal{font-size:70px}.result h2{color:var(--gold)}
+footer{padding:15px;text-align:center;color:#9eafca;background:#101d36;font-size:12px;border-top:1px solid #ffffff12}
+@media(max-width:600px){.rules{grid-template-columns:1fr}.team-fields{grid-template-columns:1fr}body{padding:10px}.app{border-radius:20px}header{padding:18px}.cross{font-size:30px}.controls{grid-template-columns:1fr}.panel{padding:17px}.hero-art{min-height:90px}.hero-art .book{font-size:50px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="cross">✝</div><div><h1>RACIOCÍNIO CATEQUÉTICO</h1><div class="subtitle">Conhecimento • Fé • Diversão</div></div></div>
+  <div class="pill">JOGO DE PALAVRAS</div>
+</header>
+<main>
+<section id="start">
+  <div class="hero">
+    <div class="hero-art"><span class="spark">✦</span><span class="book">📖</span><span class="spark">✧</span></div>
+    <h2>FORME A <span class="gold">PALAVRA!</span></h2>
+    <p class="lead">As letras estão embaralhadas. Use seus conhecimentos sobre a Bíblia e a Igreja para descobrir a palavra correta!</p>
+  </div>
+  <div class="panel">
+    <div class="controls">
+      <div class="field"><label for="quantity">Quantidade de rodadas</label><select id="quantity"><option value="10">10 palavras</option><option value="20">20 palavras</option><option value="30">30 palavras</option><option value="all">Todas as palavras disponíveis</option></select></div>
+      <div class="field"><label for="difficulty">Nível de dificuldade</label><select id="difficulty"><option value="all">Todos os níveis</option><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></div>
+    </div>
+    <div class="field"><label for="mode">Como jogar</label><select id="mode"><option value="individual">Individual / uma pessoa por vez</option><option value="equipes">Equipes (disputa em grupo)</option></select></div>
+    <div id="teamSetup" class="team-fields hidden">
+      <div class="field"><label for="teamAName">Nome da equipe 1</label><input id="teamAName" value="EQUIPE 1" maxlength="22"></div>
+      <div class="field"><label for="teamBName">Nome da equipe 2</label><input id="teamBName" value="EQUIPE 2" maxlength="22"></div>
+    </div>
+    <div class="actions"><button class="primary" id="startBtn">COMEÇAR A JOGAR →</button></div>
+    <div class="rules">
+      <div class="rule"><strong>⏱️ 45 segundos por palavra</strong>O tempo começa novamente a cada nova palavra. Se zerar, a palavra é encerrada e não volta.</div>
+      <div class="rule"><strong>↷ Pular palavra</strong>Você pode pular a qualquer momento. Ela vai para o fim da rodada e ganha uma última chance, com 45 segundos novamente.</div>
+      <div class="rule"><strong>⭐ Pontuação</strong>Cada resposta correta vale 10 pontos. A dica pode ajudar, mas use o tempo com sabedoria!</div>
+      <div class="rule"><strong>🏆 Disputa entre equipes</strong>Cada equipe responde às mesmas 15 palavras. Se empatar, começa outra rodada de 15 palavras e os pontos acumulados continuam.</div>
+    </div>
+    <p class="note">As palavras são sorteadas aleatoriamente. No modo equipes, cada rodada tem 15 palavras diferentes para as duas equipes.</p>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div id="teamBoard" class="team-board hidden">
+    <div class="team-card" id="teamCardA"><div class="team-name" id="teamNameA">EQUIPE 1</div><div class="team-points" id="teamScoreA">0</div><div class="team-turn" id="teamTurnA"></div></div>
+    <div class="team-card" id="teamCardB"><div class="team-name" id="teamNameB">EQUIPE 2</div><div class="team-points" id="teamScoreB">0</div><div class="team-turn" id="teamTurnB"></div></div>
+  </div>
+  <div class="game-top">
+    <div class="stats"><div class="stat">RODADA<strong id="round">1/10</strong></div><div class="stat" id="individualScoreBox">PONTOS<strong id="score">0</strong></div></div>
+    <div class="stat" id="levelLabel">NÍVEL<strong>—</strong></div>
+  </div>
+  <div class="progress"><div class="bar" id="progress"></div></div>
+  <div class="panel question">
+    <div class="category" id="category">BÍBLIA</div>
+    <div class="timer-wrap"><div class="timer-label">TEMPO RESTANTE</div><div class="timer" id="timer">45s</div><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div></div>
+    <p class="lead">DESCUBRA A PALAVRA EMBARALHADA</p>
+    <div class="scramble" id="scramble">S Ú E J S</div>
+    <p class="instruction">Organize as letras e digite sua resposta abaixo.<br><small>Não precisa digitar os acentos: basta manter todas as letras na ordem correta.</small></p>
+    <div class="answer-wrap">
+      <input id="answer" class="answer" type="text" autocomplete="off" autocapitalize="characters" placeholder="Digite a palavra aqui..." />
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="hint hidden" id="hint"></div>
+    </div>
+    <div class="game-actions" id="answerActions">
+      <button class="primary" id="checkBtn">CONFIRMAR RESPOSTA</button>
+      <button class="secondary" id="hintBtn">💡 VER DICA</button>
+      <button class="quiet" id="skipBtn">PULAR PALAVRA ↷</button>
+    </div>
+    <div class="game-actions hidden" id="nextActions"><button class="primary" id="nextBtn">PRÓXIMA PALAVRA →</button></div>
+  </div>
+  <section id="teamReview" class="panel hidden" aria-live="polite">
+    <div class="category">MOMENTO DE APRENDIZADO</div>
+    <h2 id="reviewTitle" style="text-align:center;color:var(--gold);margin:4px 0 8px">REVISÃO CATEQUÉTICA</h2>
+    <p id="reviewIntro" class="lead" style="text-align:center"></p>
+    <div id="reviewList"></div>
+    <div class="actions"><button class="primary" id="reviewNextBtn">CONTINUAR →</button></div>
+  </section>
+  <div class="actions"><button class="quiet" id="quitBtn">Encerrar partida</button></div>
+</section>
+
+<section id="finish" class="hidden">
+  <div class="result">
+    <div class="medal">🏆</div>
+    <h2>PARTIDA CONCLUÍDA!</h2>
+    <p class="lead">Parabéns por participar e colocar seus conhecimentos em prática.</p>
+    <div class="panel"><div class="stat">PONTUAÇÃO FINAL<strong id="finalScore">0</strong></div><p id="finalText" class="lead" style="margin-top:15px"></p></div>
+    <div class="actions"><button class="primary" id="againBtn">JOGAR NOVAMENTE</button><button class="secondary" id="homeBtn">VOLTAR AO INÍCIO</button></div>
+  </div>
+</section>
+</main>
+<footer>✝ Raciocínio Catequético • Forme a Palavra!</footer>
+</div>
+<script>
+// Banco inicial: palavras e temas variados da Bíblia, da fé e da vida da Igreja.
+const banco = [
+["JESUS","Bíblia","facil","O Filho de Deus, nosso Salvador."],
+["MARIA","Bíblia","facil","A mãe de Jesus, que disse seu sim a Deus."],
+["JOSÉ","Bíblia","facil","Esposo de Maria e pai adotivo de Jesus."],
+["PEDRO","Bíblia","facil","Apóstolo que Jesus chamou de pedra."],
+["PAULO","Bíblia","facil","Apóstolo conhecido por suas viagens missionárias."],
+["MOISÉS","Bíblia","facil","Conduziu o povo hebreu para fora do Egito."],
+["NOÉ","Bíblia","facil","Construiu uma arca por ordem de Deus."],
+["DAVI","Bíblia","facil","Rei que enfrentou Golias."],
+["ABRAÃO","Bíblia","medio","É chamado de pai da fé."],
+["ISAAC","Bíblia","medio","Filho de Abraão e Sara."],
+["JACÓ","Bíblia","medio","Recebeu o nome de Israel."],
+["JOSUÉ","Bíblia","medio","Conduziu o povo na entrada da Terra Prometida."],
+["SAMUEL","Bíblia","medio","Profeta chamado por Deus ainda menino."],
+["SALOMÃO","Bíblia","medio","Rei conhecido por sua sabedoria."],
+["JOÃO BATISTA","Bíblia","medio","Preparou o caminho do Senhor."],
+["JUDAS","Bíblia","medio","Apóstolo que traiu Jesus."],
+["ESTER","Bíblia","medio","Rainha que intercedeu por seu povo."],
+["RUTE","Bíblia","facil","Mulher que permaneceu fiel a Noemi."],
+["ELIAS","Bíblia","medio","Profeta que enfrentou os profetas de Baal."],
+["ISAÍAS","Bíblia","medio","Profeta que anunciou o Emanuel."],
+["JEREMIAS","Bíblia","dificil","Profeta conhecido como profeta das lamentações."],
+["DANIEL","Bíblia","medio","Foi lançado na cova dos leões."],
+["MARTA","Bíblia","facil","Irmã de Maria e Lázaro."],
+["LÁZARO","Bíblia","medio","Amigo de Jesus que foi chamado para fora do túmulo."],
+["Zaqueu","Bíblia","medio","Cobrador de impostos que subiu numa árvore para ver Jesus."],
+["NICODEMOS","Bíblia","dificil","Visitou Jesus durante a noite."],
+["MAGDALENA","Bíblia","medio","Maria que foi testemunha da Ressurreição."],
+["GABRIEL","Bíblia","medio","Arcanjo que anunciou a Maria o nascimento de Jesus."],
+["MATEUS","Bíblia","facil","Apóstolo e evangelista, antigo cobrador de impostos."],
+["MARCOS","Bíblia","facil","Evangelista associado ao leão."],
+["LUCAS","Bíblia","facil","Evangelista, tradicionalmente médico."],
+["JOÃO","Bíblia","facil","Apóstolo e evangelista associado à águia."],
+["GÊNESIS","Livros bíblicos","medio","Primeiro livro da Bíblia."],
+["ÊXODO","Livros bíblicos","medio","Livro que narra a saída do Egito."],
+["LEVÍTICO","Livros bíblicos","dificil","Livro com normas para o culto e os sacerdotes."],
+["NÚMEROS","Livros bíblicos","medio","Quarto livro do Pentateuco."],
+["DEUTERONÔMIO","Livros bíblicos","dificil","Livro que significa segunda lei."],
+["JOSUÉ","Livros bíblicos","medio","Livro que narra a entrada na Terra Prometida."],
+["JUÍZES","Livros bíblicos","medio","Livro sobre líderes que conduziram Israel."],
+["RUTE","Livros bíblicos","facil","Livro que conta a história de uma mulher moabita fiel."],
+["SALMOS","Livros bíblicos","facil","Livro de orações e cânticos."],
+["PROVÉRBIOS","Livros bíblicos","medio","Livro de conselhos e ensinamentos de sabedoria."],
+["ECLESIASTES","Livros bíblicos","dificil","Livro que reflete sobre o sentido da vida."],
+["CÂNTICO DOS CÂNTICOS","Livros bíblicos","dificil","Poema bíblico sobre o amor."],
+["SABEDORIA","Livros bíblicos","medio","Livro sapiencial que reflete sobre a justiça e a vida."],
+["ECLESIÁSTICO","Livros bíblicos","dificil","Também conhecido como Sirácida."],
+["ISAÍAS","Livros bíblicos","medio","Um dos grandes livros proféticos."],
+["EZEQUIEL","Livros bíblicos","dificil","Profeta da visão dos ossos secos."],
+["DANIEL","Livros bíblicos","medio","Livro que contém a história da cova dos leões."],
+["TOBIAS","Livros bíblicos","medio","Livro que narra uma viagem acompanhada pelo anjo Rafael."],
+["JUDITE","Livros bíblicos","medio","Heroína que salvou seu povo."],
+["ESTER","Livros bíblicos","facil","Livro sobre uma rainha que protegeu os judeus."],
+["JÓ","Livros bíblicos","facil","Livro sobre sofrimento, fidelidade e confiança em Deus."],
+["ROMANOS","Livros bíblicos","medio","Carta de Paulo a uma comunidade cristã."],
+["CORÍNTIOS","Livros bíblicos","medio","Cartas que ensinam sobre os dons e a caridade."],
+["GÁLATAS","Livros bíblicos","dificil","Carta que fala da liberdade em Cristo."],
+["EFÉSIOS","Livros bíblicos","dificil","Carta que apresenta a Igreja como Corpo de Cristo."],
+["FILIPENSES","Livros bíblicos","dificil","Carta que convida à alegria no Senhor."],
+["COLOSSENSES","Livros bíblicos","dificil","Carta que destaca a primazia de Cristo."],
+["HEBREUS","Livros bíblicos","medio","Escrito que apresenta Cristo como sumo sacerdote."],
+["TIAGO","Livros bíblicos","facil","Carta que ensina que a fé sem obras é morta."],
+["APOCALIPSE","Livros bíblicos","medio","Último livro da Bíblia."],
+["BATISMO","Sacramentos","facil","Sacramento que nos torna filhos de Deus e membros da Igreja."],
+["CRISMA","Sacramentos","facil","Sacramento que fortalece a graça batismal."],
+["EUCARISTIA","Sacramentos","medio","Sacramento do Corpo e Sangue de Cristo."],
+["CONFISSÃO","Sacramentos","medio","Nome popular do sacramento da Reconciliação."],
+["RECONCILIAÇÃO","Sacramentos","dificil","Sacramento pelo qual recebemos o perdão dos pecados."],
+["MATRIMÔNIO","Sacramentos","medio","Sacramento da união entre homem e mulher."],
+["ORDEM","Sacramentos","facil","Sacramento recebido por diáconos, padres e bispos."],
+["UNÇÃO DOS ENFERMOS","Sacramentos","dificil","Sacramento que oferece graça e força aos doentes."],
+["CARIDADE","Virtudes","facil","Amor a Deus e ao próximo."],
+["ESPERANÇA","Virtudes","facil","Virtude teologal que nos faz confiar nas promessas de Deus."],
+["FÉ","Virtudes","facil","Virtude teologal pela qual cremos em Deus."],
+["PRUDÊNCIA","Virtudes","medio","Virtude cardeal que ajuda a discernir o bem."],
+["JUSTIÇA","Virtudes","facil","Virtude que nos leva a dar a cada um o que lhe é devido."],
+["FORTALEZA","Virtudes","medio","Virtude que nos ajuda a permanecer firmes no bem."],
+["TEMPERANÇA","Virtudes","dificil","Virtude que modera os desejos e prazeres."],
+["HUMILDADE","Virtudes","facil","Virtude de reconhecer a verdade sobre nós mesmos."],
+["PACIÊNCIA","Virtudes","facil","Virtude de suportar as dificuldades com serenidade."],
+["PERDÃO","Virtudes","facil","Atitude de quem renuncia à vingança e oferece reconciliação."],
+["OBEDIÊNCIA","Virtudes","medio","Virtude de acolher com responsabilidade uma orientação legítima."],
+["CASTIDADE","Virtudes","medio","Virtude que integra a sexualidade no amor."],
+["SINCERIDADE","Virtudes","medio","Virtude de agir e falar com verdade."],
+["GRATIDÃO","Virtudes","facil","Reconhecer e agradecer o bem recebido."],
+["MISERICÓRDIA","Obras de misericórdia","medio","Compaixão ativa diante da dor e necessidade do próximo."],
+["FOME","Obras de misericórdia","facil","Uma necessidade que nos chama a dar de comer."],
+["SEDE","Obras de misericórdia","facil","Necessidade de quem precisa receber água."],
+["VESTIR","Obras de misericórdia","facil","Ação de oferecer roupa a quem precisa."],
+["ACOLHER","Obras de misericórdia","facil","Receber bem quem está sem abrigo ou é estrangeiro."],
+["VISITAR","Obras de misericórdia","facil","Ir ao encontro de enfermos e encarcerados."],
+["CONSOLAR","Obras de misericórdia","facil","Levar conforto a quem está triste."],
+["ENSINAR","Obras de misericórdia","facil","Uma obra espiritual: transmitir conhecimento a quem não sabe."],
+["ACONSELHAR","Obras de misericórdia","medio","Ajudar quem tem dúvidas a escolher o bem."],
+["CORRIGIR","Obras de misericórdia","facil","Orientar com caridade quem erra."],
+["PERDOAR","Obras de misericórdia","facil","Uma obra espiritual diante de quem nos ofendeu."],
+["SUPORTAR","Obras de misericórdia","medio","Ter paciência com as fraquezas do próximo."],
+["REZAR","Obras de misericórdia","facil","Interceder pelos vivos e pelos falecidos."],
+["SEPULTAR","Obras de misericórdia","medio","Dar digna sepultura aos mortos."],
+["ALIMENTAR","Obras de misericórdia","facil","Dar de comer a quem tem fome."],
+["BEBER","Obras de misericórdia","facil","Dar de beber a quem tem sede."],
+["ESPÍRITO SANTO","Igreja e fé","medio","Terceira Pessoa da Santíssima Trindade."],
+["TRINDADE","Igreja e fé","medio","Mistério de um só Deus em três Pessoas."],
+["EVANGELHO","Igreja e fé","facil","Boa-Nova de Jesus Cristo."],
+["APÓSTOLO","Igreja e fé","facil","Discípulo enviado em missão."],
+["DISCÍPULO","Igreja e fé","facil","Aquele que segue os ensinamentos de Jesus."],
+["IGREJA","Igreja e fé","facil","Povo de Deus reunido em Cristo."],
+["PAPA","Igreja e fé","facil","Bispo de Roma e sucessor de São Pedro."],
+["BISPO","Igreja e fé","facil","Sucessor dos apóstolos em uma Igreja particular."],
+["PADRE","Igreja e fé","facil","Presbítero que serve uma comunidade."],
+["DIÁCONO","Igreja e fé","medio","Ministro ordenado especialmente ligado ao serviço."],
+["CATEQUESE","Igreja e fé","medio","Formação na fé cristã."],
+["CATEQUISTA","Igreja e fé","medio","Pessoa que acompanha a iniciação à vida cristã."],
+["COMUNHÃO","Igreja e fé","medio","União com Cristo e com os irmãos."],
+["ORAÇÃO","Igreja e fé","facil","Diálogo e encontro com Deus."],
+["BÍBLIA","Igreja e fé","facil","Conjunto de livros da Palavra de Deus."],
+["ALTAR","Igreja e fé","facil","Mesa central da celebração eucarística."],
+["SACRÁRIO","Igreja e fé","medio","Lugar onde se conserva a Eucaristia."],
+["AMBÃO","Igreja e fé","dificil","Lugar de onde são proclamadas as leituras."],
+["MISSÃO","Igreja e fé","facil","Envio para anunciar e testemunhar o Evangelho."],
+["PENTECOSTES","Igreja e fé","medio","Celebração da vinda do Espírito Santo sobre os discípulos."],
+["ADVENTO","Liturgia","facil","Tempo de preparação para o Natal."],
+["NATAL","Liturgia","facil","Celebração do nascimento de Jesus."],
+["QUARESMA","Liturgia","facil","Tempo de preparação para a Páscoa."],
+["PÁSCOA","Liturgia","facil","Celebração da Ressurreição de Jesus."],
+["EPIFANIA","Liturgia","medio","Solenidade da manifestação de Jesus aos povos."],
+["LITURGIA","Liturgia","medio","Celebração pública do culto da Igreja."],
+["VIGÍLIA","Liturgia","medio","Celebração de espera e oração, muitas vezes durante a noite."],
+["CÍRIO","Liturgia","facil","Grande vela usada especialmente na Vigília Pascal."],
+["ALELUIA","Liturgia","facil","Aclamação de louvor a Deus."],
+["AMÉM","Liturgia","facil","Expressão que significa assim seja."],
+["GLÓRIA","Liturgia","facil","Hino de louvor à Santíssima Trindade."],
+["CREDO","Liturgia","facil","Profissão de fé dos cristãos."],
+["ROSÁRIO","Devoção","facil","Oração que medita os mistérios da vida de Cristo e Maria."],
+["TERÇO","Devoção","facil","Forma de oração mariana."],
+["SANTIDADE","Devoção","medio","Chamado de todos os cristãos a viver unidos a Deus."],
+["SANTO","Devoção","facil","Pessoa que viveu a fé de modo exemplar e está na glória de Deus."],
+["SÃO FRANCISCO","Santos","medio","Santo conhecido pelo amor aos pobres e à criação."],
+["SANTA CLARA","Santos","medio","Discípula de São Francisco e fundadora das clarissas."],
+["TERESINHA","Santos","medio","Santa do Menino Jesus, conhecida pela pequena via."],
+["AGOSTINHO","Santos","medio","Bispo e doutor da Igreja, autor das Confissões."],
+["TOMÁS DE AQUINO","Santos","dificil","Doutor da Igreja conhecido por sua teologia."],
+["JOÃO PAULO","Santos","medio","Papa polonês canonizado em 2014."],
+["JOSÉ","Santos","facil","Pai adotivo de Jesus e padroeiro da Igreja universal."],
+["MARTÍRIO","Santos","medio","Testemunho da fé até a entrega da própria vida."],
+["ANJO","Bíblia e fé","facil","Criatura espiritual que serve a Deus."],
+["ARREPENDIMENTO","Vida cristã","dificil","Reconhecimento do pecado com desejo de conversão."],
+["CONVERSÃO","Vida cristã","medio","Mudança de vida e retorno a Deus."],
+["EVANGELIZAÇÃO","Vida cristã","dificil","Ação de anunciar a Boa-Nova."],
+["SOLIDARIEDADE","Vida cristã","dificil","Compromisso fraterno com quem necessita."],
+["FRATERNIDADE","Vida cristã","medio","Relação de amor e cuidado entre irmãos."],
+["DIGNIDADE","Vida cristã","medio","Valor próprio de toda pessoa humana."],
+["VOCação","Vida cristã","medio","Chamado de Deus para uma missão ou estado de vida."],
+["MARTÍRIO","Vida cristã","medio","Testemunho supremo de fidelidade a Cristo."],
+["ALIANÇA","Bíblia e fé","medio","Compromisso de Deus com seu povo."],
+["RESSURREIÇÃO","Bíblia e fé","dificil","Vitória de Jesus sobre a morte."],
+["ENCARNAÇÃO","Bíblia e fé","dificil","Mistério do Filho de Deus que se fez homem."],
+["SALVAÇÃO","Bíblia e fé","medio","Dom de Deus que nos liberta do pecado e da morte."],
+["PECADO","Vida cristã","facil","Afastamento de Deus por pensamento, palavra, ação ou omissão."],
+["MANDAMENTO","Bíblia e fé","medio","Preceito que orienta a vida do povo de Deus."],
+["DECÁLOGO","Bíblia e fé","dificil","Nome dado aos Dez Mandamentos."],
+["BEM-AVENTURANÇAS","Bíblia e fé","dificil","Ensinamentos de Jesus no Sermão da Montanha."],
+["SERMÃO DA MONTANHA","Bíblia e fé","dificil","Discurso de Jesus que inclui as bem-aventuranças."],
+["PAI-NOSSO","Oração","medio","Oração que Jesus ensinou aos discípulos."],
+["MAGNIFICAT","Oração","dificil","Cântico de louvor de Maria no Evangelho de Lucas."],
+["AVE-MARIA","Oração","facil","Oração que recorda a saudação do anjo a Maria."],
+["GLÓRIA AO PAI","Oração","medio","Doxologia cristã em louvor à Trindade."],
+["CENÁCULO","Bíblia e fé","dificil","Lugar associado à Última Ceia e à oração dos discípulos."],
+["GETSÊMANI","Bíblia e fé","dificil","Jardim onde Jesus rezou antes de sua prisão."],
+["GÓLGOTA","Bíblia e fé","dificil","Lugar da crucificação de Jesus."],
+["NAZARÉ","Bíblia e fé","facil","Cidade onde Jesus cresceu."],
+["BELÉM","Bíblia e fé","facil","Cidade do nascimento de Jesus."],
+["JERICÓ","Bíblia e fé","medio","Cidade associada à história de Zaqueu."],
+["JORDÃO","Bíblia e fé","medio","Rio onde Jesus foi batizado."],
+["GALILEIA","Bíblia e fé","medio","Região onde Jesus realizou parte importante de sua missão."],
+["SAMARIA","Bíblia e fé","medio","Região da parábola do bom samaritano."],
+["SINAGOGA","Bíblia e fé","medio","Local de reunião e oração dos judeus."],
+["TEMPLO","Bíblia e fé","facil","Lugar sagrado de culto em Jerusalém."],
+["ARCA","Bíblia e fé","facil","Construção de Noé para atravessar o dilúvio."],
+["MANÁ","Bíblia e fé","facil","Alimento dado por Deus ao povo no deserto."],
+["PENTATEUCO","Bíblia e fé","dificil","Nome dado aos cinco primeiros livros da Bíblia."],
+["PROFETA","Bíblia e fé","facil","Pessoa chamada para anunciar a Palavra de Deus."],
+["PARÁBOLA","Bíblia e fé","medio","Narrativa usada por Jesus para ensinar."],
+["MILAGRE","Bíblia e fé","facil","Sinal extraordinário da ação de Deus."],
+["TALENTO","Bíblia e fé","medio","Na parábola, algo confiado para ser colocado a serviço."],
+["SEMENTE","Bíblia e fé","facil","Imagem usada por Jesus para falar da Palavra e do Reino."],
+["JOIO","Bíblia e fé","medio","Planta que aparece na parábola do trigo e do joio."],
+["TRIGO","Bíblia e fé","facil","Grão presente na parábola do joio."],
+["SAMARITANO","Bíblia e fé","medio","Personagem que socorreu o homem ferido na parábola."],
+["PUBLICANO","Bíblia e fé","dificil","Cobrador de impostos no tempo de Jesus."],
+["FARISEU","Bíblia e fé","medio","Membro de um grupo religioso judaico do tempo de Jesus."],
+["CENTURIÃO","Bíblia e fé","dificil","Oficial romano que demonstrou fé em Jesus."],
+["MARTA","Bíblia e fé","facil","Irmã de Maria e Lázaro, que recebeu Jesus em casa."],
+["BARNABÉ","Bíblia e fé","dificil","Companheiro de missão de Paulo."],
+["TIMÓTEO","Bíblia e fé","medio","Colaborador jovem de Paulo."],
+["SILAS","Bíblia e fé","medio","Companheiro de Paulo em viagens missionárias."],
+["PRISCILA","Bíblia e fé","dificil","Colaboradora cristã mencionada no Novo Testamento."],
+["AQUILA","Bíblia e fé","medio","Esposo de Priscila e colaborador de Paulo."],
+["LÍDIA","Bíblia e fé","medio","Mulher comerciante que acolheu Paulo em Filipos."]
+];
+
+const $ = id => document.getElementById(id);
+let partida=[], indice=0, pontos=0, atual=null, respondeu=false, dicaMostrada=false, tentadasNovamente=new Set();
+let modoJogo="individual", nomesEquipes=["EQUIPE 1","EQUIPE 2"], placarEquipes=[0,0], equipeAtual=0, rodadaEquipes=1, palavrasDaRodada=[], palavrasUsadasEquipes=new Set();
+const TEMPO_POR_PALAVRA=45;let tempoRestante=TEMPO_POR_PALAVRA, intervaloCronometro=null;
+const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
+function embaralharTexto(palavra){
+  const chars=[...palavra];
+  const letras=chars.filter(c=>/[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]/i.test(c));
+  let tentativa=letras.slice();
+  for(let n=0;n<30;n++){
+    tentativa=letras.slice().sort(()=>Math.random()-.5);
+    if(normalizar(tentativa.join(""))!==normalizar(letras.join(""))) break;
+  }
+  // Se a palavra tiver poucas letras ou o acaso mantiver a ordem, faz uma rotação.
+  if(normalizar(tentativa.join(""))===normalizar(letras.join("")) && tentativa.length>1) tentativa.push(tentativa.shift());
+  let i=0;
+  return chars.map(c=>/[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇ]/i.test(c)?tentativa[i++]:c).join(" ");
+}
+function sortear(){
+  const nivel=$("difficulty").value;
+  let lista=banco.filter(p=>nivel==="all"||p[2]===nivel);
+  // Evita palavras duplicadas no mesmo banco de sorteio.
+  lista=lista.filter((p,i,a)=>a.findIndex(x=>normalizar(x[0])===normalizar(p[0]))===i);
+  for(let i=lista.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lista[i],lista[j]]=[lista[j],lista[i]];}
+  const qtd=$("quantity").value;
+  return qtd==="all"?lista:lista.slice(0,Math.min(Number(qtd),lista.length));
+}
+function sortearPalavrasEquipe(){
+  const nivel=$("difficulty").value;
+  let lista=banco.filter(p=>(nivel==="all"||p[2]===nivel)&&!palavrasUsadasEquipes.has(normalizar(p[0])));
+  lista=lista.filter((p,i,a)=>a.findIndex(x=>normalizar(x[0])===normalizar(p[0]))===i);
+  if(lista.length<15){palavrasUsadasEquipes.clear();lista=banco.filter(p=>nivel==="all"||p[2]===nivel);lista=lista.filter((p,i,a)=>a.findIndex(x=>normalizar(x[0])===normalizar(p[0]))===i);}
+  for(let i=lista.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lista[i],lista[j]]=[lista[j],lista[i]];}
+  const escolhidas=lista.slice(0,15);escolhidas.forEach(p=>palavrasUsadasEquipes.add(normalizar(p[0])));return escolhidas;
+}
+function pararCronometro(){if(intervaloCronometro!==null){clearInterval(intervaloCronometro);intervaloCronometro=null;}}
+function atualizarCronometro(){
+  $("timer").textContent=`${tempoRestante}s`;
+  $("timer").classList.toggle("urgent",tempoRestante<=10);
+  $("timerBar").style.width=`${(tempoRestante/TEMPO_POR_PALAVRA)*100}%`;
+  $("timerBar").classList.toggle("urgent",tempoRestante<=10);
+}
+function iniciarCronometro(){
+  pararCronometro();tempoRestante=TEMPO_POR_PALAVRA;atualizarCronometro();
+  intervaloCronometro=setInterval(()=>{
+    tempoRestante--;atualizarCronometro();
+    if(tempoRestante<=0){
+      pararCronometro();respondeu=true;$("answer").disabled=true;
+      $("feedback").textContent="⏰ TEMPO ESGOTADO! Esta palavra foi encerrada e não voltará.";
+      $("feedback").className="feedback bad";
+      $("answerActions").classList.add("hidden");$("nextActions").classList.remove("hidden");
+    }
+  },1000);
+}
+function iniciar(){
+  pararCronometro();modoJogo=$("mode").value;indice=0;pontos=0;tentadasNovamente=new Set();
+  $("start").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");
+  $("teamReview").classList.add("hidden");$("game").querySelector(".game-top").classList.remove("hidden");$("game").querySelector(".progress").classList.remove("hidden");$("game").querySelector(".question").classList.remove("hidden");
+  if(modoJogo==="equipes"){
+    nomesEquipes=[$("teamAName").value.trim()||"EQUIPE 1",$("teamBName").value.trim()||"EQUIPE 2"];
+    placarEquipes=[0,0];equipeAtual=0;rodadaEquipes=1;palavrasUsadasEquipes=new Set();
+    palavrasDaRodada=sortearPalavrasEquipe();
+    partida=[...palavrasDaRodada];
+    $("teamBoard").classList.remove("hidden");$("individualScoreBox").classList.add("hidden");atualizarPlacarEquipes();
+  }else{
+    partida=sortear();$("teamBoard").classList.add("hidden");$("individualScoreBox").classList.remove("hidden");
+  }
+  mostrar();
+}
+function mostrar(){
+  atual=partida[indice];respondeu=false;dicaMostrada=false;
+  $("round").textContent=`${indice+1}/${partida.length}`;$("score").textContent=pontos;
+  if(modoJogo==="equipes"){$("teamTurnA").textContent=equipeAtual===0?"▶ JOGANDO AGORA":"";$("teamTurnB").textContent=equipeAtual===1?"▶ JOGANDO AGORA":"";$("teamCardA").classList.toggle("active",equipeAtual===0);$("teamCardB").classList.toggle("active",equipeAtual===1);$("levelLabel").innerHTML=`RODADA DE EQUIPES<strong>${rodadaEquipes}</strong>`;}
+  else{$("levelLabel").innerHTML=`NÍVEL<strong>${({facil:"FÁCIL",medio:"MÉDIO",dificil:"DIFÍCIL"})[atual[2]]}</strong>`;}
+  $("progress").style.width=`${(indice/partida.length)*100}%`;
+  $("category").textContent=atual[1].toUpperCase();
+  $("nextBtn").textContent="PRÓXIMA PALAVRA →";
+  $("scramble").textContent=embaralharTexto(atual[0]);
+  $("answer").value="";$("answer").disabled=false;$("feedback").textContent="";$("feedback").className="feedback";
+  $("hint").textContent="";$("hint").classList.add("hidden");
+  $("answerActions").classList.remove("hidden");$("nextActions").classList.add("hidden");
+  $("skipBtn").classList.remove("hidden");
+  $("checkBtn").disabled=false;iniciarCronometro();$("answer").focus();
+}
+function conferir(){
+  if(respondeu)return;
+  const entrada=normalizar($("answer").value);
+  if(!entrada){$("feedback").textContent="Digite uma resposta antes de confirmar.";return;}
+  if(entrada===normalizar(atual[0])){
+    respondeu=true;pararCronometro();if(modoJogo==="equipes"){placarEquipes[equipeAtual]+=10;atualizarPlacarEquipes();}else{pontos+=10;$("score").textContent=pontos;}
+    $("feedback").textContent="✓ RESPOSTA CORRETA! +10 PONTOS";$("feedback").className="feedback ok";
+    $("answer").disabled=true;$("answerActions").classList.add("hidden");$("nextActions").classList.remove("hidden");
+  }else{
+    $("feedback").textContent="Ainda não! Tente novamente ou pule esta palavra."; $("feedback").className="feedback bad";
+    $("skipBtn").classList.remove("hidden");
+    $("answer").select();
+  }
+}
+function dica(){
+  if(dicaMostrada)return;
+  dicaMostrada=true;$("hint").textContent="💡 DICA: "+atual[3];$("hint").classList.remove("hidden");
+}
+function atualizarPlacarEquipes(){
+  $("teamNameA").textContent=nomesEquipes[0];$("teamNameB").textContent=nomesEquipes[1];
+  $("teamScoreA").textContent=placarEquipes[0];$("teamScoreB").textContent=placarEquipes[1];
+}
+function encerrarEtapaEquipe(){
+  pararCronometro();respondeu=true;$ ("answer").disabled=true;
+  $("answerActions").classList.add("hidden");$("nextActions").classList.add("hidden");
+  $("game").querySelector(".game-top").classList.add("hidden");
+  $("game").querySelector(".progress").classList.add("hidden");
+  $("game").querySelector(".question").classList.add("hidden");
+  const nome=nomesEquipes[equipeAtual];
+  $("reviewTitle").textContent=`REVISÃO CATEQUÉTICA — ${nome}`;
+  if(equipeAtual===0){
+    $("reviewIntro").textContent=`${nome} concluiu sua etapa! Antes da próxima equipe, confira o significado das 15 palavras desta rodada.`;
+    $("reviewNextBtn").textContent=`INICIAR ${nomesEquipes[1]} →`;
+  }else if(placarEquipes[0]===placarEquipes[1]){
+    $("reviewIntro").textContent="As equipes empataram! Confira as explicações e, em seguida, uma nova rodada de 15 palavras será iniciada. A pontuação acumulada será mantida.";
+    $("reviewNextBtn").textContent="INICIAR NOVA RODADA →";
+  }else{
+    const vencedora=placarEquipes[0]>placarEquipes[1]?nomesEquipes[0]:nomesEquipes[1];
+    $("reviewIntro").textContent=`${vencedora} venceu a disputa! Confira as explicações das palavras antes de ver o resultado final.`;
+    $("reviewNextBtn").textContent="VER RESULTADO FINAL →";
+  }
+  $("reviewList").innerHTML=palavrasDaRodada.map((p,i)=>`<article style="padding:12px 14px;margin:9px 0;background:#20385f;border:1px solid #ffffff18;border-radius:12px"><div style="color:var(--gold);font-weight:900;font-size:16px">${i+1}. ${p[0]}</div><div style="font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:3px 0 5px">${p[1]}</div><div style="line-height:1.5">${p[3]}</div></article>`).join("");
+  $("teamReview").classList.remove("hidden");
+}
+function voltarAoJogo(){
+  $("teamReview").classList.add("hidden");
+  $("game").querySelector(".game-top").classList.remove("hidden");
+  $("game").querySelector(".progress").classList.remove("hidden");
+  $("game").querySelector(".question").classList.remove("hidden");
+  proxima();
+}
+function concluirPalavra(){
+  indice++;
+  if(indice>=partida.length){
+    if(modoJogo==="equipes"){encerrarEtapaEquipe();return;}
+    finalizar();return;
+  }
+  mostrar();
+}
+function pularPalavra(){
+  pararCronometro();
+  const chave=normalizar(atual[0]);
+  if(!tentadasNovamente.has(chave)){tentadasNovamente.add(chave);partida.push(atual);}
+  concluirPalavra();
+}
+function proxima(){
+  pararCronometro();
+  if(modoJogo==="equipes" && indice>=partida.length-1){
+    if(equipeAtual===0){
+      equipeAtual=1;indice=0;partida=[...palavrasDaRodada];tentadasNovamente=new Set();mostrar();return;
+    }
+    if(placarEquipes[0]===placarEquipes[1]){
+      rodadaEquipes++;equipeAtual=0;indice=0;palavrasDaRodada=sortearPalavrasEquipe();partida=[...palavrasDaRodada];tentadasNovamente=new Set();mostrar();return;
+    }
+    finalizar();return;
+  }
+  concluirPalavra();
+}
+function finalizar(){
+  pararCronometro();$("game").classList.add("hidden");$("finish").classList.remove("hidden");
+  if(modoJogo==="equipes"){
+    const vencedor=placarEquipes[0]===placarEquipes[1]?"A disputa terminou empatada.":`${placarEquipes[0]>placarEquipes[1]?nomesEquipes[0]:nomesEquipes[1]} venceu!`;
+    $("finalScore").textContent=`${placarEquipes[0]} × ${placarEquipes[1]}`;
+    $("finalText").textContent=`${vencedor} Pontuação acumulada após ${rodadaEquipes} rodada(s) de 15 palavras por equipe.`;
+  }else{
+    $("finalScore").textContent=pontos;
+    $("finalText").textContent=`Você concluiu ${partida.length} rodada(s) e acertou ${pontos/10} palavra(s). Cada palavra valeu 10 pontos.`;
+  }
+  $("progress").style.width="100%";
+}
+function inicio(){pararCronometro();$("game").classList.add("hidden");$("finish").classList.add("hidden");$("start").classList.remove("hidden");}
+$("mode").addEventListener("change",()=>$("teamSetup").classList.toggle("hidden",$("mode").value!=="equipes"));
+$("startBtn").addEventListener("click",iniciar);
+$("checkBtn").addEventListener("click",conferir);
+$("hintBtn").addEventListener("click",dica);
+$("skipBtn").addEventListener("click",pularPalavra);
+$("nextBtn").addEventListener("click",proxima);
+$("reviewNextBtn").addEventListener("click",voltarAoJogo);
+$("quitBtn").addEventListener("click",()=>{if(confirm("Deseja encerrar esta partida?"))finalizar();});
+$("againBtn").addEventListener("click",iniciar);
+$("homeBtn").addEventListener("click",inicio);
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){if(respondeu)proxima();else conferir();}});
+</script>
+</body>
+</html>
