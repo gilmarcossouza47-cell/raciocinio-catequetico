@@ -292,6 +292,7 @@ const banco = [
 ["PECADO","Vida cristã","facil","Afastamento de Deus por pensamento, palavra, ação ou omissão."],
 ["MANDAMENTO","Bíblia e fé","medio","Preceito que orienta a vida do povo de Deus."],
 ["DECÁLOGO","Bíblia e fé","dificil","Nome dado aos Dez Mandamentos."],
+["MANDAMENTOS","Dez Mandamentos","facil","Ensinamentos e preceitos que orientam a aliança com Deus e a vida moral."],
 ["BEM-AVENTURANÇAS","Bíblia e fé","dificil","Ensinamentos de Jesus no Sermão da Montanha."],
 ["SERMÃO DA MONTANHA","Bíblia e fé","dificil","Discurso de Jesus que inclui as bem-aventuranças."],
 ["PAI-NOSSO","Oração","medio","Oração que Jesus ensinou aos discípulos."],
@@ -329,12 +330,98 @@ const banco = [
 ["SILAS","Bíblia e fé","medio","Companheiro de Paulo em viagens missionárias."],
 ["PRISCILA","Bíblia e fé","dificil","Colaboradora cristã mencionada no Novo Testamento."],
 ["AQUILA","Bíblia e fé","medio","Esposo de Priscila e colaborador de Paulo."],
-["LÍDIA","Bíblia e fé","medio","Mulher comerciante que acolheu Paulo em Filipos."]
+["LÍDIA","Bíblia e fé","medio","Mulher comerciante que acolheu Paulo em Filipos."],
+// Sacramentos e vida sacramental
+["SACRAMENTO","Sacramentos","facil","Sinal eficaz da graça, instituído por Cristo e confiado à Igreja."],
+["CONFIRMAÇÃO","Sacramentos","facil","Nome oficial do sacramento também conhecido como Crisma, que fortalece a graça batismal."],
+["INICIAÇÃO CRISTÃ","Sacramentos","medio","Caminho formado pelo Batismo, pela Confirmação e pela Eucaristia."],
+["PENITÊNCIA","Sacramentos","medio","Outro nome do sacramento da Reconciliação, que celebra o perdão de Deus."],
+["EXTREMA-UNÇÃO","Sacramentos","dificil","Nome antigo e popular da Unção dos Enfermos; a Igreja prefere o nome Unção dos Enfermos."],
+["CONSAGRAÇÃO","Sacramentos","medio","Na Missa, momento em que o pão e o vinho se tornam o Corpo e o Sangue de Cristo."],
+["PRESENÇA REAL","Sacramentos","dificil","Verdade de fé de que Cristo está verdadeiramente presente na Eucaristia."],
+// Dez Mandamentos: formulações catequéticas tradicionais
+["AMAR A DEUS","Dez Mandamentos","facil","O primeiro mandamento nos chama a amar a Deus sobre todas as coisas."],
+["NÃO TOMAR O NOME DE DEUS EM VÃO","Dez Mandamentos","dificil","O segundo mandamento pede respeito ao nome santo de Deus."],
+["GUARDAR DOMINGOS E FESTAS","Dez Mandamentos","dificil","O terceiro mandamento convida a santificar o Dia do Senhor e participar da Missa."],
+["HONRAR PAI E MÃE","Dez Mandamentos","facil","O quarto mandamento ensina o respeito e a gratidão à família e às autoridades legítimas."],
+["NÃO MATAR","Dez Mandamentos","facil","O quinto mandamento protege a vida humana e sua dignidade."],
+["NÃO PECAR CONTRA A CASTIDADE","Dez Mandamentos","medio","O sexto mandamento chama a viver a sexualidade com respeito e pureza."],
+["NÃO ROUBAR","Dez Mandamentos","facil","O sétimo mandamento exige respeitar os bens e os direitos do próximo."],
+["NÃO LEVANTAR FALSO TESTEMUNHO","Dez Mandamentos","dificil","O oitavo mandamento pede verdade, justiça e respeito à reputação alheia."],
+["NÃO DESEJAR A MULHER DO PRÓXIMO","Dez Mandamentos","dificil","O nono mandamento chama à pureza do coração e dos desejos."],
+["NÃO COBIÇAR AS COISAS ALHEIAS","Dez Mandamentos","dificil","O décimo mandamento combate a inveja e o desejo desordenado dos bens alheios."],
+// Virtudes e dons
+["VIRTUDES TEOLOGAIS","Virtudes","medio","Fé, esperança e caridade: têm Deus como origem, motivo e objeto."],
+["VIRTUDES CARDEAIS","Virtudes","medio","Prudência, justiça, fortaleza e temperança: sustentam uma vida moral equilibrada."],
+["PRUDÊNCIA","Virtudes","medio","Ajuda a reconhecer o verdadeiro bem e escolher os meios corretos para realizá-lo."],
+["FÉ","Virtudes","facil","Virtude teologal pela qual cremos em Deus e em tudo o que Ele revelou."],
+["ESPERANÇA","Virtudes","facil","Virtude teologal pela qual desejamos e confiamos na vida eterna e nas promessas de Deus."],
+["CARIDADE","Virtudes","facil","Virtude teologal pela qual amamos a Deus sobre todas as coisas e ao próximo por amor a Ele."],
+["SABEDORIA","Dons do Espírito Santo","medio","Dom que ajuda a saborear e compreender as coisas de Deus."],
+["ENTENDIMENTO","Dons do Espírito Santo","medio","Dom que ajuda a compreender mais profundamente as verdades da fé."],
+["CONSELHO","Dons do Espírito Santo","medio","Dom que orienta a escolher o bem nas situações concretas."],
+["CIÊNCIA","Dons do Espírito Santo","medio","Dom que ajuda a reconhecer Deus na criação e compreender seu sentido."],
+["PIEDADE","Dons do Espírito Santo","medio","Dom que fortalece nossa relação filial com Deus e nossa fraternidade."],
+["TEMOR DE DEUS","Dons do Espírito Santo","medio","Dom que nos leva a respeitar e amar a Deus, evitando o que nos afasta dele."],
+["FORTALEZA","Dons do Espírito Santo","medio","Dom que dá firmeza para testemunhar a fé e praticar o bem."],
+// Obras de misericórdia: nomes completos e distinção corporal/espiritual
+["OBRAS DE MISERICÓRDIA","Vida cristã","medio","São ações de caridade: sete corporais e sete espirituais, que respondem às necessidades do próximo."],
+["DAR DE COMER","Obras de misericórdia corporais","facil","Dar alimento a quem tem fome."],
+["DAR DE BEBER","Obras de misericórdia corporais","facil","Oferecer água a quem tem sede."],
+["VESTIR OS NUS","Obras de misericórdia corporais","medio","Ajudar quem não tem roupas adequadas."],
+["DAR POUSADA","Obras de misericórdia corporais","medio","Acolher os peregrinos, estrangeiros e pessoas sem abrigo."],
+["VISITAR OS ENFERMOS","Obras de misericórdia corporais","medio","Estar próximo de quem está doente, oferecendo cuidado e consolo."],
+["VISITAR OS PRESOS","Obras de misericórdia corporais","medio","Lembrar e apoiar quem está encarcerado, respeitando sua dignidade."],
+["SEPULTAR OS MORTOS","Obras de misericórdia corporais","medio","Dar sepultura digna aos falecidos e consolar os enlutados."],
+["ENSINAR OS QUE NÃO SABEM","Obras de misericórdia espirituais","dificil","Compartilhar conhecimento e ajudar o próximo a aprender."],
+["DAR BOM CONSELHO","Obras de misericórdia espirituais","medio","Orientar com caridade quem precisa tomar uma decisão."],
+["CORRIGIR OS QUE ERRAM","Obras de misericórdia espirituais","medio","Ajudar alguém a reconhecer o erro, com respeito e caridade."],
+["PERDOAR AS OFENSAS","Obras de misericórdia espirituais","medio","Renunciar ao ressentimento e buscar a reconciliação."],
+["CONSOLAR OS AFLITOS","Obras de misericórdia espirituais","medio","Acompanhar e confortar quem sofre ou está triste."],
+["SUPORTAR COM PACIÊNCIA","Obras de misericórdia espirituais","dificil","Ter paciência diante das limitações e dificuldades do próximo."],
+["REZAR PELOS VIVOS E MORTOS","Obras de misericórdia espirituais","dificil","Interceder a Deus por todas as pessoas, vivas e falecidas."],
+// Ano litúrgico e caminho quaresmal
+["ANO LITÚRGICO","Liturgia","medio","Ciclo anual em que a Igreja celebra os mistérios da vida, morte e ressurreição de Cristo."],
+["TEMPO DO NATAL","Liturgia","facil","Período litúrgico em que celebramos o nascimento e a manifestação de Jesus."],
+["TEMPO COMUM","Liturgia","facil","Tempo litúrgico dedicado a contemplar a vida e a missão de Jesus no cotidiano."],
+["TEMPO PASCAL","Liturgia","medio","Cinquenta dias de celebração da Ressurreição até Pentecostes."],
+["QUARTA-FEIRA DE CINZAS","Liturgia","medio","Dia que marca o início da Quaresma, com o chamado à conversão."],
+["QUARTA-FEIRA SANTA","Liturgia","medio","Dia da Semana Santa que antecede o Tríduo Pascal."],
+["SEMANA SANTA","Liturgia","facil","Semana em que a Igreja celebra os últimos dias de Jesus, sua paixão, morte e ressurreição."],
+["DOMINGO DE RAMOS","Liturgia","facil","Celebra a entrada de Jesus em Jerusalém e inicia a Semana Santa."],
+["QUINTA-FEIRA SANTA","Liturgia","medio","Recorda a Última Ceia, a instituição da Eucaristia e o sacerdócio ministerial."],
+["SEXTA-FEIRA SANTA","Liturgia","facil","Dia em que a Igreja celebra a Paixão e a morte de Jesus na cruz."],
+["SÁBADO SANTO","Liturgia","medio","Dia de silêncio e espera junto ao sepulcro; à noite celebra-se a Vigília Pascal."],
+["TRÍDUO PASCAL","Liturgia","dificil","Centro do ano litúrgico: celebração da Paixão, Morte e Ressurreição do Senhor."],
+["PAIXÃO DO SENHOR","Liturgia","medio","Sofrimento e entrega de Jesus, culminando em sua morte na cruz."],
+["VIGÍLIA PASCAL","Liturgia","medio","Celebração na noite do Sábado Santo que anuncia a Ressurreição de Cristo."],
+["ASCENSÃO","Liturgia","medio","Solenidade que celebra Jesus elevado ao céu, junto do Pai."],
+["PENTECOSTES","Liturgia","medio","Celebra a vinda do Espírito Santo sobre os apóstolos e o nascimento missionário da Igreja."],
+["IMACULADA CONCEIÇÃO","Liturgia","dificil","Solenidade de Maria concebida sem a mancha do pecado original."],
+["EPIFANIA DO SENHOR","Liturgia","medio","Celebra a manifestação de Jesus às nações, representadas pelos Magos."],
+["BATISMO DO SENHOR","Liturgia","medio","Festa que recorda o batismo de Jesus no rio Jordão."],
+["COROA DO ADVENTO","Liturgia","facil","Coroa com velas que ajuda a acompanhar as semanas de preparação para o Natal."],
+["PRESÉPIO","Natal","facil","Representação do nascimento de Jesus em Belém."],
+["MANJEDOURA","Natal","medio","Lugar onde Jesus foi colocado ao nascer, segundo o Evangelho."],
+["MAGOS DO ORIENTE","Natal","medio","Visitantes que foram ao encontro do Menino Jesus guiados por uma estrela."],
+["ESTRELA DE BELÉM","Natal","facil","Sinal que, no relato de Mateus, orientou os Magos até Jesus."],
+["DESERTO","Bíblia e Quaresma","facil","Lugar de silêncio e provação; Jesus foi conduzido ao deserto e ali venceu as tentações."],
+["TENTAÇÃO","Bíblia e Quaresma","medio","Convite ao pecado; Jesus foi tentado no deserto, mas permaneceu fiel ao Pai."],
+["JEJUM","Quaresma","facil","Prática de penitência que ajuda a fortalecer a oração e a caridade."],
+["ESMOLA","Quaresma","facil","Partilha concreta com quem necessita, expressão de caridade."],
+["ORAÇÃO","Quaresma","facil","Encontro com Deus; junto ao jejum e à esmola, é prática importante da Quaresma."],
+["CONVERSÃO","Quaresma","medio","Mudança de coração e de vida, voltando-se para Deus."],
+["PENITÊNCIA","Quaresma","medio","Atitude e prática que expressam arrependimento e desejo de conversão."],
+["CINZAS","Quaresma","facil","Sinal de humildade, fragilidade humana e chamado à conversão."],
+["QUARENTA DIAS","Quaresma","medio","Período tradicional de preparação quaresmal, inspirado também nos quarenta dias de Jesus no deserto."],
+["MONTE DAS OLIVEIRAS","Bíblia","dificil","Lugar próximo de Jerusalém associado à oração de Jesus antes de sua prisão."],
+["GETSÊMANI","Bíblia","dificil","Jardim onde Jesus rezou em agonia antes de ser preso."],
+["CALVÁRIO","Bíblia","medio","Nome tradicional do lugar da crucificação de Jesus, também chamado Gólgota."]
 ];
 
 const $ = id => document.getElementById(id);
 let partida=[], indice=0, pontos=0, atual=null, respondeu=false, dicaMostrada=false, tentadasNovamente=new Set();
-let modoJogo="individual", nomesEquipes=["EQUIPE 1","EQUIPE 2"], placarEquipes=[0,0], equipeAtual=0, rodadaEquipes=1, palavrasDaRodada=[], palavrasUsadasEquipes=new Set();
+let modoJogo="individual", nomesEquipes=["EQUIPE 1","EQUIPE 2"], placarEquipes=[0,0], equipeAtual=0, rodadaEquipes=1, palavrasDaRodada=[], palavrasUsadasEquipes=new Set(), revisaoIndividualPendente=false;
 const TEMPO_POR_PALAVRA=45;let tempoRestante=TEMPO_POR_PALAVRA, intervaloCronometro=null;
 const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9]/gi,"").toUpperCase();
 function embaralharTexto(palavra){
@@ -387,7 +474,7 @@ function iniciarCronometro(){
   },1000);
 }
 function iniciar(){
-  pararCronometro();modoJogo=$("mode").value;indice=0;pontos=0;tentadasNovamente=new Set();
+  pararCronometro();modoJogo=$("mode").value;indice=0;pontos=0;tentadasNovamente=new Set();revisaoIndividualPendente=false;
   $("start").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");
   $("teamReview").classList.add("hidden");$("game").querySelector(".game-top").classList.remove("hidden");$("game").querySelector(".progress").classList.remove("hidden");$("game").querySelector(".question").classList.remove("hidden");
   if(modoJogo==="equipes"){
@@ -438,6 +525,22 @@ function atualizarPlacarEquipes(){
   $("teamNameA").textContent=nomesEquipes[0];$("teamNameB").textContent=nomesEquipes[1];
   $("teamScoreA").textContent=placarEquipes[0];$("teamScoreB").textContent=placarEquipes[1];
 }
+function montarListaRevisao(palavras){
+  const unicas=palavras.filter((p,i,a)=>a.findIndex(x=>normalizar(x[0])===normalizar(p[0]))===i);
+  $("reviewList").innerHTML=unicas.map((p,i)=>`<article style="padding:12px 14px;margin:9px 0;background:#20385f;border:1px solid #ffffff18;border-radius:12px"><div style="color:var(--gold);font-weight:900;font-size:16px">${i+1}. ${p[0]}</div><div style="font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:3px 0 5px">${p[1]}</div><div style="line-height:1.5">${p[3]}</div></article>`).join("");
+}
+function encerrarEtapaIndividual(){
+  pararCronometro();
+  revisaoIndividualPendente=true;
+  $("game").querySelector(".game-top").classList.add("hidden");
+  $("game").querySelector(".progress").classList.add("hidden");
+  $("game").querySelector(".question").classList.add("hidden");
+  $("reviewTitle").textContent="REVISÃO CATEQUÉTICA — SUA PARTIDA";
+  $("reviewIntro").textContent="A partida terminou! Confira todas as palavras sorteadas, inclusive aquelas que você não conseguiu acertar ou cujo tempo terminou. Veja a forma correta e aprenda o significado de cada uma.";
+  $("reviewNextBtn").textContent="VER RESULTADO FINAL →";
+  montarListaRevisao(partida);
+  $("teamReview").classList.remove("hidden");
+}
 function encerrarEtapaEquipe(){
   pararCronometro();respondeu=true;$ ("answer").disabled=true;
   $("answerActions").classList.add("hidden");$("nextActions").classList.add("hidden");
@@ -457,11 +560,12 @@ function encerrarEtapaEquipe(){
     $("reviewIntro").textContent=`${vencedora} venceu a disputa! Confira as explicações das palavras antes de ver o resultado final.`;
     $("reviewNextBtn").textContent="VER RESULTADO FINAL →";
   }
-  $("reviewList").innerHTML=palavrasDaRodada.map((p,i)=>`<article style="padding:12px 14px;margin:9px 0;background:#20385f;border:1px solid #ffffff18;border-radius:12px"><div style="color:var(--gold);font-weight:900;font-size:16px">${i+1}. ${p[0]}</div><div style="font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:3px 0 5px">${p[1]}</div><div style="line-height:1.5">${p[3]}</div></article>`).join("");
+  montarListaRevisao(palavrasDaRodada);
   $("teamReview").classList.remove("hidden");
 }
 function voltarAoJogo(){
   $("teamReview").classList.add("hidden");
+  if(revisaoIndividualPendente){revisaoIndividualPendente=false;finalizar();return;}
   $("game").querySelector(".game-top").classList.remove("hidden");
   $("game").querySelector(".progress").classList.remove("hidden");
   $("game").querySelector(".question").classList.remove("hidden");
@@ -471,7 +575,7 @@ function concluirPalavra(){
   indice++;
   if(indice>=partida.length){
     if(modoJogo==="equipes"){encerrarEtapaEquipe();return;}
-    finalizar();return;
+    encerrarEtapaIndividual();return;
   }
   mostrar();
 }
